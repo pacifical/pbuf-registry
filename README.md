@@ -561,6 +561,16 @@ Downloads all dependencies listed under `modules:` in `pbuf.yaml` (supporting `p
 pbuf vendor
 ```
 
+With a dedicated `out` directory such as `third_party`, `pbuf vendor` follows imports from direct dependencies and project sources. It writes only the reachable `.proto` files from transitive registry dependencies. The workspace scan skips hidden directories, `node_modules`, and dedicated output and generation directories. If scanning, reading, or parsing fails, the CLI warns and vendors the affected dependencies in full.
+
+If `out` is omitted, resolves to `.`, or overlaps an `export.paths` directory, the CLI keeps the previous behavior for that output and downloads whole modules. This can overwrite local files at matching paths. Use a separate output directory to avoid collisions.
+
+The CLI leaves files from earlier runs in place. Use `--all-transitive` to download every transitive module in full for all outputs.
+
+```shell
+pbuf vendor --all-transitive
+```
+
 ---
 
 ### Module Commands (`pbuf modules`)
